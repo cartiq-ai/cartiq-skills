@@ -1,0 +1,513 @@
+{
+  "_comment": "Vendored from the CartIQ serving API spec (docs/api/API.md, openapi.json). Regenerate when the API adds or renames a tool or refusal code.",
+  "base_url": "https://serve.cartiq.net",
+  "tool_path": "/markets/{jurisdiction}/v1/{tool}",
+  "mcp_path": "/markets/{jurisdiction}/mcp",
+  "tools": [
+    {
+      "name": "search",
+      "capability": "search",
+      "price": "1 x catalog_read",
+      "needs_published": null,
+      "params": [
+        {
+          "name": "q",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "max_price_minor",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "name": "in_stock",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "max_price_age_secs",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "name": "facets",
+          "type": "list of strings",
+          "required": false
+        },
+        {
+          "name": "filters",
+          "type": "list of strings",
+          "required": false
+        },
+        {
+          "name": "rerank_by",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "describe",
+      "capability": "search",
+      "price": "free",
+      "needs_published": null,
+      "params": []
+    },
+    {
+      "name": "market_map",
+      "capability": "intelligence",
+      "price": "5 x graph_traversal",
+      "needs_published": "market lattice",
+      "params": [
+        {
+          "name": "category",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "gaps",
+      "capability": "intelligence",
+      "price": "5 x graph_traversal",
+      "needs_published": "market lattice",
+      "params": [
+        {
+          "name": "category",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "resolve",
+      "capability": "search",
+      "price": "1 x catalog_read",
+      "needs_published": null,
+      "params": [
+        {
+          "name": "q",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "lookup",
+      "capability": "search",
+      "price": "1 x catalog_read",
+      "needs_published": "catalog with GTINs",
+      "params": [
+        {
+          "name": "gtin",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "browse",
+      "capability": "search",
+      "price": "1 x catalog_read",
+      "needs_published": null,
+      "params": [
+        {
+          "name": "tag",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "in_stock",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "max_price_minor",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "product",
+      "capability": "search",
+      "price": "1 x catalog_read",
+      "needs_published": null,
+      "params": [
+        {
+          "name": "sku_id",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "position",
+      "capability": "intelligence",
+      "price": "5 x graph_traversal",
+      "needs_published": "commerce graph",
+      "params": [
+        {
+          "name": "sku_id",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "alternatives",
+      "capability": "intelligence",
+      "price": "5 x graph_traversal",
+      "needs_published": "commerce graph",
+      "params": [
+        {
+          "name": "sku_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "compare",
+      "capability": "search",
+      "price": "5 x graph_traversal",
+      "needs_published": null,
+      "params": [
+        {
+          "name": "sku_ids",
+          "type": "list of strings",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "why_not",
+      "capability": "intelligence",
+      "price": "5 x graph_traversal",
+      "needs_published": "resolution ledger",
+      "params": [
+        {
+          "name": "merchant",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "url",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "trend",
+      "capability": "intelligence",
+      "price": "5 x graph_traversal",
+      "needs_published": "market lattice",
+      "params": [
+        {
+          "name": "category",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "whitespace",
+      "capability": "intelligence",
+      "price": "5 x graph_traversal",
+      "needs_published": "market lattice",
+      "params": [
+        {
+          "name": "category",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "offers",
+      "capability": "search",
+      "price": "1 x catalog_read",
+      "needs_published": "price overlay",
+      "params": [
+        {
+          "name": "sku_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "price_history",
+      "capability": "search",
+      "price": "3 x history_read",
+      "needs_published": "price history",
+      "params": [
+        {
+          "name": "sku_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "days",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "brand_brief",
+      "capability": "intelligence",
+      "price": "5 x graph_traversal",
+      "needs_published": "set of brand briefs",
+      "params": [
+        {
+          "name": "brand",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "assortment_gap",
+      "capability": "intelligence",
+      "price": "5 x graph_traversal",
+      "needs_published": "commerce graph",
+      "params": [
+        {
+          "name": "merchant",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "min_core",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": "invalid_argument",
+      "status": 400,
+      "x_retry": "never"
+    },
+    {
+      "code": "invalid_gtin",
+      "status": 400,
+      "x_retry": "never"
+    },
+    {
+      "code": "unknown_parameter",
+      "status": 400,
+      "x_retry": "never"
+    },
+    {
+      "code": "repeated_parameter",
+      "status": 400,
+      "x_retry": "never"
+    },
+    {
+      "code": "region_mismatch",
+      "status": 400,
+      "x_retry": "never"
+    },
+    {
+      "code": "unknown_category",
+      "status": 400,
+      "x_retry": "never"
+    },
+    {
+      "code": "unknown_tool",
+      "status": 404,
+      "x_retry": "never"
+    },
+    {
+      "code": "not_in_epoch",
+      "status": 404,
+      "x_retry": "never"
+    },
+    {
+      "code": "capability_unavailable",
+      "status": 503,
+      "x_retry": "after_publication"
+    },
+    {
+      "code": "jurisdiction_not_configured",
+      "status": 404,
+      "x_retry": "never"
+    },
+    {
+      "code": "jurisdiction_not_ready",
+      "status": 503,
+      "x_retry": "backoff"
+    },
+    {
+      "code": "draining",
+      "status": 503,
+      "x_retry": "backoff"
+    },
+    {
+      "code": "select_jurisdiction",
+      "status": 400,
+      "x_retry": "never"
+    },
+    {
+      "code": "missing_key",
+      "status": 401,
+      "x_retry": "never"
+    },
+    {
+      "code": "invalid_key",
+      "status": 401,
+      "x_retry": "never"
+    },
+    {
+      "code": "rate_limited",
+      "status": 429,
+      "x_retry": "after_header"
+    },
+    {
+      "code": "quota_exhausted",
+      "status": 429,
+      "x_retry": "never"
+    },
+    {
+      "code": "quota_unavailable",
+      "status": 503,
+      "x_retry": "after_header"
+    },
+    {
+      "code": "out_of_scope",
+      "status": 403,
+      "x_retry": "never"
+    },
+    {
+      "code": "app_budget_exhausted",
+      "status": 429,
+      "x_retry": "after_header"
+    },
+    {
+      "code": "origin_not_allowed",
+      "status": 403,
+      "x_retry": "never"
+    },
+    {
+      "code": "timeout",
+      "status": 504,
+      "x_retry": "backoff"
+    },
+    {
+      "code": "unavailable",
+      "status": 503,
+      "x_retry": "backoff"
+    },
+    {
+      "code": "internal",
+      "status": 500,
+      "x_retry": "backoff"
+    }
+  ]
+}

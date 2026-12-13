@@ -1,0 +1,11 @@
+{
+  "name": "cartiq-ai",
+  "owner": { "name": "CartIQ", "email": "oss@cartiq.net" },
+  "plugins": [
+    {
+      "name": "cartiq",
+      "source": "./",
+      "description": "Agent Skills for the CartIQ commerce API."
+    }
+  ]
+}

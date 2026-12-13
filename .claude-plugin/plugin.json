@@ -1,0 +1,10 @@
+{
+  "name": "cartiq",
+  "description": "Agent Skills for the CartIQ commerce API: product research, market gaps, catalog resolution and the shared rules for reading CartIQ answers.",
+  "version": "0.1.0",
+  "author": { "name": "CartIQ", "email": "oss@cartiq.net" },
+  "homepage": "https://www.cartiq.net",
+  "repository": "https://github.com/cartiq-ai/skills",
+  "license": "MIT",
+  "keywords": ["commerce", "shopping", "product-search", "market-intelligence", "mcp"]
+}
