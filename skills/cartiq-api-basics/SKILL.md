@@ -13,7 +13,7 @@ CartIQ answers questions about one market (a country catalog) at a time. Every a
 |---|---|
 | HTTP | `GET https://serve.cartiq.net/markets/{market}/v1/<tool>?param=value` with `Authorization: Bearer <key>` (or `x-api-key: <key>`) |
 | Hosted MCP | `https://serve.cartiq.net/markets/{market}/mcp` (Streamable HTTP, stateless), `Authorization: Bearer <key>` |
-| Local MCP (stdio) | the `cartiq-mcp` binary from github.com/cartiq-ai/mcp, configured with `CARTIQ_API_KEY` and `CARTIQ_MARKET` |
+| Local MCP (stdio) | the `cartiq-mcp` binary from github.com/cartiq-ai/cartiq-mcp, configured with `CARTIQ_API_KEY` and `CARTIQ_MARKET` |
 
 `{market}` is a lowercase market id such as `us`, `sg` or `jp`. In Claude Code the MCP tools appear as `mcp__cartiq__<tool>` when the server is registered under the name `cartiq`. List parameters (`facets`, `filters`, `sku_ids`) may be repeated or comma-separated over HTTP and are JSON arrays over MCP.
 

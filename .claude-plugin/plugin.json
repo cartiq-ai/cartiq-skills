@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "author": { "name": "CartIQ", "email": "oss@cartiq.net" },
   "homepage": "https://www.cartiq.net",
-  "repository": "https://github.com/cartiq-ai/skills",
+  "repository": "https://github.com/cartiq-ai/cartiq-skills",
   "license": "MIT",
   "keywords": ["commerce", "shopping", "product-search", "market-intelligence", "mcp"]
 }

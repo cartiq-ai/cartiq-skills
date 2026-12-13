@@ -28,7 +28,7 @@ Tool calls are logged to stderr; the answer goes to stdout.
 | `CARTIQ_AGENT_MAX_TURNS` | `30` | turn cap for one question |
 | `CARTIQ_API_KEY` | required | CartIQ API key, sent as a Bearer token |
 | `CARTIQ_MARKET` | `us` | market id |
-| `CARTIQ_MCP_TRANSPORT` | `http` | `http`: hosted MCP at `https://serve.cartiq.net/markets/{market}/mcp`. `stdio`: run the local `cartiq-mcp` binary from [cartiq-ai/mcp](https://github.com/cartiq-ai/mcp) |
+| `CARTIQ_MCP_TRANSPORT` | `http` | `http`: hosted MCP at `https://serve.cartiq.net/markets/{market}/mcp`. `stdio`: run the local `cartiq-mcp` binary from [cartiq-ai/cartiq-mcp](https://github.com/cartiq-ai/cartiq-mcp) |
 | `CARTIQ_MCP_COMMAND` | `cartiq-mcp` | path to the stdio binary |
 | `CARTIQ_SERVE_URL` | `https://serve.cartiq.net` | API base for the hosted transport (must be https) |
 

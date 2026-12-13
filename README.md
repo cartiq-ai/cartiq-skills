@@ -21,7 +21,7 @@ You need a CartIQ API key and a market id (for example `us`, `sg`, `jp`).
 |---|---|
 | HTTP | `GET https://serve.cartiq.net/markets/{market}/v1/<tool>` with `Authorization: Bearer <key>` |
 | Hosted MCP (Streamable HTTP) | `https://serve.cartiq.net/markets/{market}/mcp` with `Authorization: Bearer <key>` |
-| Local MCP (stdio) | `cartiq-mcp` from [cartiq-ai/mcp](https://github.com/cartiq-ai/mcp), with `CARTIQ_API_KEY` and `CARTIQ_MARKET` set |
+| Local MCP (stdio) | `cartiq-mcp` from [cartiq-ai/cartiq-mcp](https://github.com/cartiq-ai/cartiq-mcp), with `CARTIQ_API_KEY` and `CARTIQ_MARKET` set |
 
 A market that is still loading answers `503 jurisdiction_not_ready`; the skills teach agents to back off and retry rather than report an empty market.
 
@@ -30,14 +30,14 @@ A market that is still loading answers `503 jurisdiction_not_ready`; the skills 
 **As a plugin** (recommended; keeps the skills updatable):
 
 ```text
-/plugin marketplace add cartiq-ai/skills
+/plugin marketplace add cartiq-ai/cartiq-skills
 /plugin install cartiq@cartiq-ai
 ```
 
 **Or copy the skills** into your user or project skills directory:
 
 ```sh
-git clone https://github.com/cartiq-ai/skills cartiq-skills
+git clone https://github.com/cartiq-ai/cartiq-skills
 cp -r cartiq-skills/skills/* ~/.claude/skills/        # every project
 # or
 cp -r cartiq-skills/skills/* .claude/skills/          # this project only
