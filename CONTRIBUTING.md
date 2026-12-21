@@ -36,6 +36,12 @@ uv run pytest
 
 CI runs the same command on every push and pull request.
 
+## Releasing
+
+1. Move the `[Unreleased]` entries in [CHANGELOG.md](CHANGELOG.md) into a new `## [X.Y.Z] - YYYY-MM-DD` section, and bump `version` in `.claude-plugin/plugin.json` to match.
+2. Tag the release commit `vX.Y.Z` and push the tag (`git tag vX.Y.Z && git push origin vX.Y.Z`).
+3. The release workflow publishes a GitHub Release with that changelog section as its notes. It fails if the section is missing.
+
 ## Pull requests
 
 - One topic per pull request, with a short description of what changed in the agent's behaviour and why.

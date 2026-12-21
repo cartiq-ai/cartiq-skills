@@ -1,5 +1,8 @@
 # CartIQ Agent Skills
 
+[![CI](https://github.com/cartiq-ai/cartiq-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/cartiq-ai/cartiq-skills/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/cartiq-ai/cartiq-skills)](LICENSE)
+
 [Agent Skills](https://agentskills.io) that teach AI agents to use the [CartIQ](https://www.cartiq.net) commerce API correctly, plus a minimal example agent built with the Claude Agent SDK.
 
 CartIQ answers questions about a market's resolved product catalog through 18 tools: search, product details, offers and price history, alternatives and comparison, catalog resolution by title or barcode, and market intelligence (market maps, gaps, white space, trends, brand briefs, assortment gaps). Its answers are deliberately explicit about what they do not know. These skills make sure an agent reads that correctly instead of turning "no verified price" into "free" or "too little data" into "no opportunity".
